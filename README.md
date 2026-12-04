@@ -1,4 +1,4 @@
-# NCA ECC Risk & Controls Assessment
+# NCA ECC Cybersecurity Risk Assessment
 
 The operations team at **Fable Quay Distribution** runs daily backups, but nobody has demonstrated a successful restore. That is one of five risks this simulated assessment takes from evidence to an assigned action and a clear retest. Fable Quay and all evidence are fictional. No employer, client, or production data was used.
 
