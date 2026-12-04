@@ -1,0 +1,35 @@
+{
+  "snapshot": "2026-12-04",
+  "organization": "Fable Quay Distribution (fictional)",
+  "assets": [
+    ["A-01", "Cloud identity tenant", "IT Operations", "Critical", "Identity and administrator access"],
+    ["A-02", "Warehouse order platform", "Warehouse Systems", "Critical", "Shipment orders and delivery records"],
+    ["A-03", "Backup vault", "Infrastructure", "High", "Order-platform recovery copies"],
+    ["A-04", "Security log workspace", "Security Operations", "High", "Privileged and operational event records"],
+    ["A-05", "Vendor support gateway", "Vendor Management", "High", "Remote maintenance access"]
+  ],
+  "controls": [
+    ["C-01", "1-5-1", "Approved risk methodology", "GRC Lead", "Examine approval and verify scoring scale, ownership and review responsibility.", "E-01", "Effective", "Approved 5×5 method and review responsibility documented."],
+    ["C-02", "1-5-2", "Risk process implementation", "GRC Lead", "Sample three technology changes for an associated risk record.", "E-02", "Partial", "Two of three sampled changes had a documented risk assessment."],
+    ["C-03", "2-2-2", "Access management implementation", "IT Operations", "Compare the six sampled vendor identities to the approved access roster and expiry dates.", "E-03", "Partial", "Two of six authorized accounts lacked an expiry date."],
+    ["C-04", "2-2-4", "Access management review", "IT Operations", "Check whether the latest quarterly privileged access review has owner sign-off.", "E-04", "Effective", "Sampled review was signed and its one removal was verified."],
+    ["C-05", "2-9-2", "Backup and recovery implementation", "Infrastructure", "Inspect restoration evidence for the warehouse order platform.", "E-05", "Partial", "Daily backup jobs succeeded; no completed restore test was available."],
+    ["C-06", "2.12.3.2", "Privileged and remote-access logging", "Security Operations", "Check receipt of events from the three sampled privileged or remote sources.", "E-06", "Partial", "Two of three sources sent events; the vendor gateway was missing."],
+    ["C-07", "2.12.3.5", "Security log retention", "Security Operations", "Compare configured retention and available evidence against the 12-month requirement.", "E-07", "Gap", "Sampled workspace retention was configured for 90 days."],
+    ["C-08", "2-13-1", "Incident management requirements", "Security Operations", "Check approval, ownership, and escalation criteria in the incident response requirements.", "E-08", "Effective", "Signed requirements, assigned owner and severity-based escalation were available."]
+  ],
+  "risks": [
+    ["R-01", "A-05", "C-03", "A support identity without expiry remains usable after maintenance ends.", "IT Operations", 4, 5, 4, 4, "Mitigate", "High likelihood due to recurring vendor work; limited access constrains current impact."],
+    ["R-02", "A-04", "C-07", "Analysts cannot reconstruct an older privileged incident after logs expire.", "Security Operations", 4, 4, 4, 4, "Mitigate", "Configured retention is 90 days; no archive compensates."],
+    ["R-03", "A-02", "C-05", "A failed restore extends the warehouse outage.", "Infrastructure", 4, 5, 3, 5, "Mitigate", "Successful backups lower likelihood but do not prove recovery."],
+    ["R-04", "A-05", "C-06", "Vendor sessions cannot be independently investigated because gateway logs are missing.", "Security Operations", 4, 4, 4, 3, "Mitigate", "Identity logs give partial visibility and reduce current impact."],
+    ["R-05", "A-02", "C-02", "An unassessed technology change introduces an avoidable disruption.", "GRC Lead", 3, 4, 3, 3, "Mitigate", "The change board still reviews affected systems, reducing impact but not removing the gap."]
+  ],
+  "actions": [
+    ["P-01", "R-01", "C-03", "IT Operations", "2026-12-18", "Not started", "Require expiry on vendor identities and remove expired grants.", "Export six reviewed accounts showing approved owners and valid expiry; demonstrate expired access is denied."],
+    ["P-02", "R-02", "C-07", "Security Operations", "2026-12-31", "Planned", "Extend security log retention to at least 12 months.", "Verify configuration, archive activation and retrieval; schedule follow-up to verify full retention once enough history exists."],
+    ["P-03", "R-03", "C-05", "Infrastructure", "2027-01-08", "Planned", "Run a supervised restore test in a separate recovery environment.", "Record actual recovery time and recovery point, compare with business targets and retain sign-off."],
+    ["P-04", "R-04", "C-06", "Security Operations", "2027-01-08", "Planned", "Onboard gateway logs and create a missing-source alert.", "Capture a synthetic session event and verify ingestion and alerting for stopped delivery."],
+    ["P-05", "R-05", "C-02", "GRC Lead", "2027-01-15", "Planned", "Require a documented risk review before major changes are approved.", "Sample three new major changes and verify review references and sign-off."]
+  ]
+}
